@@ -52,10 +52,10 @@ figurinhas_db = [
 def list_figurinhas():
     return figurinhas_db
 
-# Caminho para a pasta onde as imagens físicas estão localizadas
-# Com base na estrutura, figurinhas-main está a dois níveis acima (em relação a backend)
+# Caminho para a pasta onde as imagens físicas estão localizadas.
+# A pasta figurinhas-main fica na raiz do projeto, um nível acima da pasta backend.
 base_dir = os.path.dirname(os.path.abspath(__file__))
-images_path = os.path.join(base_dir, "..", "..", "figurinhas-main")
+images_path = os.path.join(base_dir, "..", "figurinhas-main")
 
 if os.path.exists(images_path):
     app.mount("/imgs", StaticFiles(directory=images_path), name="imgs")

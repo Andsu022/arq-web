@@ -50,11 +50,11 @@ Para uma visão mais técnica da arquitetura, fluxo de execução e integração
 ## 🛠️ Como Executar o Projeto
 
 1. **Frontend:**
-   * Abra o arquivo [index.html](index.html) diretamente no seu navegador, ou utilize uma extensão como o *Live Server* no VS Code para iniciar um servidor local.
+   * Abra o arquivo [frontend/index.html](frontend/index.html) diretamente no navegador, ou utilize uma extensão como o *Live Server* no VS Code para servir a aplicação localmente.
 
 2. **Backend (API):**
-   * Certifique-se de que a API está rodando localmente para carregar as figurinhas.
-   * **Ative o ambiente virtual (`venv`)** antes de rodar o servidor:
+   * O backend está localizado na pasta [backend/main.py](backend/main.py) e serve a API REST em `http://localhost:8000/figurinhas`.
+   * Para iniciar o servidor, ative o ambiente virtual da pasta [backend/venv](backend/venv) e execute o Uvicorn a partir da raiz do backend:
      ```bash
      # Windows (PowerShell)
      .\backend\venv\Scripts\Activate.ps1
@@ -66,19 +66,20 @@ Para uma visão mais técnica da arquitetura, fluxo de execução e integração
      > ```powershell
      > Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
      > ```
-   * Navegue até a pasta correspondente no terminal:
+   * Em seguida, entre na pasta do backend e inicie o servidor:
      ```bash
-     cd backend/app
-     ```
-   * Inicialize o servidor FastAPI com Uvicorn:
-     ```bash
+     cd backend
      uvicorn main:app --reload
      ```
-   * Ou, a partir da raiz do projeto, chamando o Python da `venv` diretamente:
+   * A API também pode ser iniciada a partir do diretório raiz com o Python da `venv`:
      ```bash
-     # Windows
      .\backend\venv\Scripts\python -m uvicorn backend.main:app --reload
-
-     # Desativar o ambiente virtual
+     ```
+   * Para verificar a documentação automática da API, acesse:
+     ```text
+     http://localhost:8000/docs
+     ```
+   * Ao encerrar a sessão, desative o ambiente virtual com:
+     ```bash
      deactivate
      ```
