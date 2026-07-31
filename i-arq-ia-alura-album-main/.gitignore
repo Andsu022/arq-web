@@ -1,0 +1,34 @@
+# OS / System files
+.DS_Store
+Thumbs.db
+db.json
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Node (caso use pacotes frontend/build no futuro)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python (para o backend do FastAPI/Dia 3)
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+ENV/
+env/
+.env
+
+# Logs
+logs/
+*.log
